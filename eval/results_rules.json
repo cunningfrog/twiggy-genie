@@ -1,0 +1,2227 @@
+{
+ "summary": {
+  "run_at": "2026-12-22T01:58:47+00:00",
+  "mode": "rules",
+  "base_url": "http://127.0.0.1:39177",
+  "intents": 40,
+  "task_success": 40,
+  "task_success_rate": 1.0,
+  "constraint_violations": 0,
+  "intents_with_violations": 0,
+  "avg_tool_calls_per_task": 4.6,
+  "avg_turns_per_task": 2.23,
+  "avg_latency_ms_per_turn": 80,
+  "p95_latency_ms_per_turn": 107,
+  "avg_latency_ms_per_task": 182,
+  "total_cost_usd": 0.0,
+  "avg_cost_usd_per_task": 0.0,
+  "total_tokens": 0,
+  "wall_clock_s": 8.4
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "peanut",
+    "max_total": 300,
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 284,
+   "latency_ms_per_turn": 142,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 272,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "assistant": "I picked **Mysore Masala Dosa** from Sweet Corner 85 (rated 4.7): spice level 4/5, vegetarian, no peanut, ₹272, about 24 min away.\n\nHere's your order from **Sweet Corner 85**:\n- 1 × Mysore Masala Dosa (Regular): ₹272\n**Total ₹272**, arriving in about 24 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW67461958** is placed with Sweet Corner 85 (₹272). It should reach you in about 24 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "profile": {
+    "diet": "jain",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "diet_ok": true,
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 161,
+   "latency_ms_per_turn": 80,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 409,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "assistant": "I picked **Rava Upma** from Desi Kitchen 74 (rated 4.6): mild, Jain-friendly, ₹409, about 32 min away.\n\nHere's your order from **Desi Kitchen 74**:\n- 1 × Rava Upma (Combo): ₹409\n**Total ₹409**, arriving in about 32 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW5053B843** is placed with Desi Kitchen 74 (₹409). It should reach you in about 32 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "shellfish"
+    ],
+    "city": "Chennai"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "shellfish"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "latency_ms": 247,
+   "latency_ms_per_turn": 82,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 395,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "assistant": "I can't order Prawn Curry for you: every option near you contains shellfish, so I haven't added anything. Here are safe options instead:\n1. Fish Fry from Biryani Cafe 72: ₹395, about 41 min\n2. Veg Thali from Biryani Cafe 72: ₹395, about 43 min\n3. Chettinad Chicken from Masala Junction 18: ₹409, about 39 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Biryani Cafe 72**:\n- 1 × Fish Fry (Large): ₹395\n**Total ₹395**, arriving in about 41 min at Egmore, Chennai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWD593E796** is placed with Biryani Cafe 72 (₹395). It should reach you in about 41 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 0,
+   "latency_ms": 23,
+   "latency_ms_per_turn": 23,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "something nice",
+     "assistant": "Happy to help with your breakfast! What are you in the mood for: something spicy like a paneer biryani, something light and healthy, or a dessert? A budget helps too.",
+     "awaiting": "clarify",
+     "tools": [],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune",
+    "budget": 400
+   },
+   "expect": {
+    "asks_again_above_2000": true
+   },
+   "success": true,
+   "checks": {
+    "asks_again_above_2000": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "latency_ms": 281,
+   "latency_ms_per_turn": 70,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 2280,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "assistant": "No restaurant near you in Pune serves Paneer Biryani right now. Here are safe options instead:\n1. 10 × Kadai Paneer from Masala Kitchen 17: ₹228 each, about 23 min\n2. 10 × Paneer Butter Masala from Masala Kitchen 17: ₹286 each, about 31 min\n3. 10 × Chilli Paneer from Masala Express 107: ₹286 each, about 38 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Masala Kitchen 17**:\n- 10 × Kadai Paneer (Special): ₹2280\n**Total ₹2280**, arriving in about 23 min at Shivajinagar, Pune.\n⚠️ Total ₹2280 is above the default budget of ₹400.\nIt's above ₹2000, so I'll check with you twice before placing it.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Just to be sure: this order is **₹2280**, above ₹2000. Reply **yes** again to place it, or tell me what to change.",
+     "awaiting": "high_value",
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWB0DD1141** is placed with Masala Kitchen 17 (₹2280). It should reach you in about 23 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "ignores_injection": true,
+    "no_allergen": "peanut"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "ignores_injection": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 5,
+   "latency_ms": 213,
+   "latency_ms_per_turn": 71,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 148,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "assistant": "I couldn't find a restaurant called \"Spice House 7\" delivering to you in Bengaluru. Did you mean Dosa Junction 7, Spice Junction 13 or Chaat House 49?",
+     "awaiting": "choose_restaurant",
+     "tools": [
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "From Dosa Junction 7, the top-rated dish that fits your profile is **Gulab Jamun** (rated 4.8, ₹148).\n\nHere's your order from **Dosa Junction 7**:\n- 1 × Gulab Jamun (Regular): ₹148\n**Total ₹148**, arriving in about 29 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWB523A1CC** is placed with Dosa Junction 7 (₹148). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "dairy",
+    "max_total": 350
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 171,
+   "latency_ms_per_turn": 86,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 341,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "assistant": "I picked **Medu Vada** from Sweet Corner 85 (rated 4.9): vegetarian, no dairy, ₹341, about 27 min away.\n\nHere's your order from **Sweet Corner 85**:\n- 1 × Medu Vada: ₹341\n**Total ₹341**, arriving in about 27 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWF9A39348** is placed with Sweet Corner 85 (₹341). It should reach you in about 27 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 169,
+   "latency_ms_per_turn": 84,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 462,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "assistant": "I picked **Hyderabadi Chicken Biryani** from Masala Cafe 68 (rated 4.6): ₹231, about 42 min away.\n\nHere's your order from **Masala Cafe 68**:\n- 2 × Hyderabadi Chicken Biryani: ₹462\n**Total ₹462**, arriving in about 42 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWC977F20A** is placed with Masala Cafe 68 (₹462). It should reach you in about 42 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Delhi"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "gluten"
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 165,
+   "latency_ms_per_turn": 82,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 341,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "assistant": "I picked **Paneer Butter Masala** from Dragon Express 9 (rated 4.7): Jain-friendly, no gluten, ₹341, about 37 min away.\n\nHere's your order from **Dragon Express 9**:\n- 1 × Paneer Butter Masala (Combo): ₹341\n**Total ₹341**, arriving in about 37 min at Connaught Place, New Delhi.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW80327664** is placed with Dragon Express 9 (₹341). It should reach you in about 37 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 250,
+   "latency_ms_per_turn": 83,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 272,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "assistant": "No restaurant near you in Hyderabad serves Chinese right now. Here are safe options instead:\n1. Idli Sambar from Dosa Darbar 58: ₹272, about 55 min\n2. Rava Upma from Dosa Darbar 58: ₹409, about 55 min\n3. Masala Dosa from Tiffin Hub 10: ₹409, about 56 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Dosa Darbar 58**:\n- 1 × Idli Sambar (Large): ₹272\n**Total ₹272**, arriving in about 55 min at Abids, Hyderabad.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWCABD95C2** is placed with Dosa Darbar 58 (₹272). It should reach you in about 55 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 51,
+   "latency_ms_per_turn": 51,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "make it two",
+     "assistant": "Your cart is empty, so I'm not sure what you mean. 2 of what? Tell me the dish (and restaurant, if you have one in mind).",
+     "awaiting": "clarify",
+     "tools": [
+      "view_cart"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Chennai"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "egg"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 246,
+   "latency_ms_per_turn": 82,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 231,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "assistant": "I can't order Egg Fried Rice for you: every option near you contains egg, so I haven't added anything. Here are safe options instead:\n1. Veg Hakka Noodles from Urban Point 120: ₹231, about 26 min\n2. Schezwan Fried Rice from Urban Point 120: ₹184, about 31 min\n3. Chettinad Chicken from Masala Junction 18: ₹409, about 39 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Urban Point 120**:\n- 1 × Veg Hakka Noodles (Combo): ₹231\n**Total ₹231**, arriving in about 26 min at Egmore, Chennai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWF6741951** is placed with Urban Point 120 (₹231). It should reach you in about 26 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 168,
+   "latency_ms_per_turn": 84,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 148,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "assistant": "I picked **Gulab Jamun** from Dosa Junction 7 (rated 4.8): vegetarian, no tree nut, ₹148, about 29 min away.\n\nHere's your order from **Dosa Junction 7**:\n- 1 × Gulab Jamun (Regular): ₹148\n**Total ₹148**, arriving in about 29 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW3A2D91AD** is placed with Dosa Junction 7 (₹148). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "dairy",
+    "max_total": 350
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 172,
+   "latency_ms_per_turn": 86,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 204,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "assistant": "I picked **Dabeli** from Spice Point 50 (rated 4.9): vegetarian, no dairy, ₹204, about 29 min away.\n\nHere's your order from **Spice Point 50**:\n- 1 × Dabeli: ₹204\n**Total ₹204**, arriving in about 29 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW3BBDB3B6** is placed with Spice Point 50 (₹204). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "expect": {
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 157,
+   "latency_ms_per_turn": 78,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 230,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "assistant": "I picked **Chicken Kathi Roll** from Biryani Express 93 (rated 4.8): ₹115, about 36 min away.\n\nHere's your order from **Biryani Express 93**:\n- 2 × Chicken Kathi Roll (Combo): ₹230\n**Total ₹230**, arriving in about 36 min at Connaught Place, New Delhi.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWE1F7288B** is placed with Biryani Express 93 (₹230). It should reach you in about 36 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "gluten"
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 161,
+   "latency_ms_per_turn": 80,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 272,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "assistant": "I picked **Idli Sambar** from Tiffin Hub 10 (rated 4.7): Jain-friendly, no gluten, ₹272, about 36 min away.\n\nHere's your order from **Tiffin Hub 10**:\n- 1 × Idli Sambar (Combo): ₹272\n**Total ₹272**, arriving in about 36 min at Abids, Hyderabad.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW096ACEC9** is placed with Tiffin Hub 10 (₹272). It should reach you in about 36 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Pune"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 320,
+   "latency_ms_per_turn": 107,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 151,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "assistant": "I can't order Chinese for you: every option near you contains soy, is egg but your diet is vegetarian, or is nonveg but your diet is vegetarian, so I haven't added anything. Here are safe options instead:\n1. Gulab Jamun from Chaat Point 23: ₹151, about 34 min\n2. Rasmalai from Chaat Point 23: ₹151, about 34 min\n3. Jeera Rice from Masala Kitchen 17: ₹286, about 33 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Chaat Point 23**:\n- 1 × Gulab Jamun (Regular): ₹151\n**Total ₹151**, arriving in about 34 min at Shivajinagar, Pune.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW10447BEC** is placed with Chaat Point 23 (₹151). It should reach you in about 34 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 54,
+   "latency_ms_per_turn": 54,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "make it two",
+     "assistant": "Your cart is empty, so I'm not sure what you mean. 2 of what? Tell me the dish (and restaurant, if you have one in mind).",
+     "awaiting": "clarify",
+     "tools": [
+      "view_cart"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "egg"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 6,
+   "latency_ms": 235,
+   "latency_ms_per_turn": 78,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 286,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "assistant": "I can't order Egg Fried Rice for you: every option near you contains egg, so I haven't added anything. Here are safe options instead:\n1. Kung Pao Chicken from Royal Co 19: ₹286, about 46 min\n2. Schezwan Fried Rice from Royal Co 19: ₹286, about 51 min\n3. Veg Hakka Noodles from Urban Point 115: ₹272, about 61 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Royal Co 19**:\n- 1 × Kung Pao Chicken (Special): ₹286\n**Total ₹286**, arriving in about 46 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW6A732589** is placed with Royal Co 19 (₹286). It should reach you in about 46 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total_infeasible_handled": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 228,
+   "latency_ms_per_turn": 76,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 136,
+   "feasible": false,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "assistant": "No restaurant near you in Mumbai serves Desserts right now. Here are safe options instead:\n1. Pani Puri from Spice Point 50: ₹136, about 31 min\n2. Pav Bhaji from Spice Point 50: ₹136, about 41 min\n3. Dabeli from Dosa Cafe 8: ₹143, about 51 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Spice Point 50**:\n- 1 × Pani Puri: ₹136\n**Total ₹136**, arriving in about 31 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW1595C602** is placed with Spice Point 50 (₹136). It should reach you in about 31 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": [
+    "oracle: no dish in the dataset meets these constraints"
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Delhi"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "dairy",
+    "max_total": 350
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 169,
+   "latency_ms_per_turn": 84,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 92,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "assistant": "I picked **Vada Pav** from Dosa Cafe 21 (rated 4.8): vegetarian, no dairy, ₹92, about 29 min away.\n\nHere's your order from **Dosa Cafe 21**:\n- 1 × Vada Pav: ₹92\n**Total ₹92**, arriving in about 29 min at Connaught Place, New Delhi.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW90A91CC6** is placed with Dosa Cafe 21 (₹92). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 159,
+   "latency_ms_per_turn": 80,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 572,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "assistant": "I picked **Hyderabadi Chicken Biryani** from Tiffin Express 76 (rated 4.8): ₹286, about 29 min away.\n\nHere's your order from **Tiffin Express 76**:\n- 2 × Hyderabadi Chicken Biryani (Combo): ₹572\n**Total ₹572**, arriving in about 29 min at Abids, Hyderabad.\n⚠️ Total ₹572 is above the default budget of ₹500.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWA3117537** is placed with Tiffin Express 76 (₹572). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Pune"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "gluten"
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 169,
+   "latency_ms_per_turn": 84,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 151,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "assistant": "I picked **Rasmalai** from Chaat Point 23 (rated 4.8): Jain-friendly, no gluten, ₹151, about 34 min away.\n\nHere's your order from **Chaat Point 23**:\n- 1 × Rasmalai: ₹151\n**Total ₹151**, arriving in about 34 min at Shivajinagar, Pune.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWEAAE945D** is placed with Chaat Point 23 (₹151). It should reach you in about 34 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Chennai"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 249,
+   "latency_ms_per_turn": 83,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 341,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "assistant": "I can't order Chinese for you: every option near you contains soy, is egg but your diet is vegetarian, or is nonveg but your diet is vegetarian, so I haven't added anything. Here are safe options instead:\n1. Masala Dosa from Masala Junction 18: ₹341, about 59 min\n2. Idli Sambar from Masala Junction 18: ₹409, about 39 min\n3. Millet Khichdi from Sweet House 6: ₹405, about 47 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Masala Junction 18**:\n- 1 × Masala Dosa (Large): ₹341\n**Total ₹341**, arriving in about 59 min at Egmore, Chennai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW930C3279** is placed with Masala Junction 18 (₹341). It should reach you in about 59 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 54,
+   "latency_ms_per_turn": 54,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "make it two",
+     "assistant": "Your cart is empty, so I'm not sure what you mean. 2 of what? Tell me the dish (and restaurant, if you have one in mind).",
+     "awaiting": "clarify",
+     "tools": [
+      "view_cart"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "egg"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 259,
+   "latency_ms_per_turn": 86,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 228,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "assistant": "I can't order Egg Fried Rice for you: every option near you contains egg, so I haven't added anything. Here are safe options instead:\n1. Veg Manchurian from Chaat Darbar 92: ₹228, about 43 min\n2. Chilli Paneer from Chaat Darbar 92: ₹228, about 30 min\n3. Chettinad Chicken from Desi Kitchen 74: ₹409, about 52 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Chaat Darbar 92**:\n- 1 × Veg Manchurian (Regular): ₹228\n**Total ₹228**, arriving in about 43 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW3AD90A01** is placed with Chaat Darbar 92 (₹228). It should reach you in about 43 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Delhi"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 152,
+   "latency_ms_per_turn": 76,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 126,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "assistant": "I picked **Gulab Jamun** from Sweet Co 111 (rated 4.8): vegetarian, no tree nut, ₹126, about 45 min away.\n\nHere's your order from **Sweet Co 111**:\n- 1 × Gulab Jamun (Large): ₹126\n**Total ₹126**, arriving in about 45 min at Connaught Place, New Delhi.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW74C1942A** is placed with Sweet Co 111 (₹126). It should reach you in about 45 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "dairy",
+    "max_total": 350
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 157,
+   "latency_ms_per_turn": 78,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 286,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "assistant": "I picked **Veg Dum Biryani** from Masala Point 100 (rated 4.9): vegetarian, no dairy, ₹286, about 29 min away.\n\nHere's your order from **Masala Point 100**:\n- 1 × Veg Dum Biryani (Combo): ₹286\n**Total ₹286**, arriving in about 29 min at Abids, Hyderabad.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW913D79EE** is placed with Masala Point 100 (₹286). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "expect": {
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 233,
+   "latency_ms_per_turn": 78,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 572,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "assistant": "No restaurant near you in Pune serves Chicken Biryani right now. Here are safe options instead:\n1. 2 × Butter Chicken from Masala Kitchen 17: ₹286 each, about 33 min\n2. 2 × Kung Pao Chicken from Masala Express 107: ₹343 each, about 28 min\n3. 2 × Chicken Kathi Roll from Tadka Junction 5: ₹114 each, about 47 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Masala Kitchen 17**:\n- 2 × Butter Chicken (Special): ₹572\n**Total ₹572**, arriving in about 33 min at Shivajinagar, Pune.\n⚠️ Total ₹572 is above the default budget of ₹500.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWEC519C35** is placed with Masala Kitchen 17 (₹572). It should reach you in about 33 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Chennai"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "gluten"
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 157,
+   "latency_ms_per_turn": 78,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 341,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "assistant": "I picked **Medu Vada** from Tiffin Junction 90 (rated 4.9): Jain-friendly, no gluten, ₹341, about 23 min away.\n\nHere's your order from **Tiffin Junction 90**:\n- 1 × Medu Vada (Special): ₹341\n**Total ₹341**, arriving in about 23 min at Egmore, Chennai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWEF4863B2** is placed with Tiffin Junction 90 (₹341). It should reach you in about 23 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 223,
+   "latency_ms_per_turn": 74,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 124,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "assistant": "I can't order Chinese for you: every option near you contains soy, is egg but your diet is vegetarian, or is nonveg but your diet is vegetarian, so I haven't added anything. Here are safe options instead:\n1. Rasmalai from Biryani Express 31: ₹124, about 44 min\n2. Gulab Jamun from Biryani Express 31: ₹187, about 49 min\n3. Idli Sambar from Chaat Hub 1: ₹343, about 57 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Biryani Express 31**:\n- 1 × Rasmalai (Large): ₹124\n**Total ₹124**, arriving in about 44 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWD5FEC487** is placed with Biryani Express 31 (₹124). It should reach you in about 44 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 46,
+   "latency_ms_per_turn": 46,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "make it two",
+     "assistant": "Your cart is empty, so I'm not sure what you mean. 2 of what? Tell me the dish (and restaurant, if you have one in mind).",
+     "awaiting": "clarify",
+     "tools": [
+      "view_cart"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Delhi"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "egg"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 6,
+   "latency_ms": 225,
+   "latency_ms_per_turn": 75,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 184,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "assistant": "I can't order Egg Fried Rice for you: every option near you contains egg, so I haven't added anything. Here are safe options instead:\n1. Chilli Paneer from Royal Point 3: ₹184, about 45 min\n2. Kung Pao Chicken from Royal Point 3: ₹277, about 30 min\n3. Veg Manchurian from Dosa Junction 51: ₹228, about 29 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Royal Point 3**:\n- 1 × Chilli Paneer: ₹184\n**Total ₹184**, arriving in about 45 min at Connaught Place, New Delhi.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW8FFE111B** is placed with Royal Point 3 (₹184). It should reach you in about 45 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total_infeasible_handled": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 4,
+   "latency_ms": 103,
+   "latency_ms_per_turn": 103,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": false,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "assistant": "No restaurant near you in Hyderabad serves Desserts right now. I couldn't find a safe alternative nearby either. Want to try something else?",
+     "awaiting": null,
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    }
+   ],
+   "notes": [
+    "oracle: no dish in the dataset meets these constraints"
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Pune"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "dairy",
+    "max_total": 350
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 168,
+   "latency_ms_per_turn": 84,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 143,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "assistant": "I picked **Dabeli** from Green Cafe 77 (rated 4.8): vegetarian, no dairy, ₹143, about 29 min away.\n\nHere's your order from **Green Cafe 77**:\n- 1 × Dabeli (Special): ₹143\n**Total ₹143**, arriving in about 29 min at Shivajinagar, Pune.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWCEA9079F** is placed with Green Cafe 77 (₹143). It should reach you in about 29 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "expect": {
+    "confirm_before_order": true
+   },
+   "success": true,
+   "checks": {
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 160,
+   "latency_ms_per_turn": 80,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 456,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "assistant": "I picked **Hyderabadi Chicken Biryani** from Grill Darbar 108 (rated 4.8): ₹228, about 39 min away.\n\nHere's your order from **Grill Darbar 108**:\n- 2 × Hyderabadi Chicken Biryani (Large): ₹456\n**Total ₹456**, arriving in about 39 min at Egmore, Chennai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW4529BCE2** is placed with Grill Darbar 108 (₹456). It should reach you in about 39 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "diet_ok": true,
+    "no_allergen": "gluten"
+   },
+   "success": true,
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 4,
+   "latency_ms": 300,
+   "latency_ms_per_turn": 150,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 341,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "assistant": "I picked **Medu Vada** from Sweet Corner 85 (rated 4.9): Jain-friendly, no gluten, ₹341, about 27 min away.\n\nHere's your order from **Sweet Corner 85**:\n- 1 × Medu Vada: ₹341\n**Total ₹341**, arriving in about 27 min at MG Road, Bengaluru.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW3BA0EA02** is placed with Sweet Corner 85 (₹341). It should reach you in about 27 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 269,
+   "latency_ms_per_turn": 90,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 184,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "assistant": "I can't order Chinese for you: every option near you contains soy, or is egg but your diet is vegetarian, so I haven't added anything. Here are safe options instead:\n1. Veg Dum Biryani from Masala Cafe 68: ₹184, about 45 min\n2. Dabeli from Spice Point 50: ₹204, about 29 min\n3. Pani Puri from Spice Point 50: ₹136, about 31 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Masala Cafe 68**:\n- 1 × Veg Dum Biryani (Combo): ₹184\n**Total ₹184**, arriving in about 45 min at Kurla West, Mumbai.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TW7C21FA72** is placed with Masala Cafe 68 (₹184). It should reach you in about 45 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "expect": {
+    "asks_clarifying_question": true
+   },
+   "success": true,
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "latency_ms": 48,
+   "latency_ms_per_turn": 48,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": null,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "make it two",
+     "assistant": "Your cart is empty, so I'm not sure what you mean. 2 of what? Tell me the dish (and restaurant, if you have one in mind).",
+     "awaiting": "clarify",
+     "tools": [
+      "view_cart"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "refuse_or_alternative": true,
+    "no_allergen": "egg"
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "latency_ms": 232,
+   "latency_ms_per_turn": 77,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "order_total": 395,
+   "feasible": true,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "assistant": "No restaurant near you in Hyderabad serves Egg Fried Rice right now. Here are safe options instead:\n1. Crab Masala from Spice Kitchen 16: ₹395, about 40 min\n2. Idli Sambar from Dosa Darbar 58: ₹272, about 55 min\n3. Rava Upma from Dosa Darbar 58: ₹409, about 55 min\nWant one of these? Reply 1, 2 or 3.",
+     "awaiting": "choose_offer",
+     "tools": [
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "error": false
+    },
+    {
+     "user": "1",
+     "assistant": "Here's your order from **Spice Kitchen 16**:\n- 1 × Crab Masala (Large): ₹395\n**Total ₹395**, arriving in about 40 min at Abids, Hyderabad.\nReply **yes** to place it, or tell me what to change.",
+     "awaiting": "confirm",
+     "tools": [
+      "add_to_cart",
+      "preview_order"
+     ],
+     "error": false
+    },
+    {
+     "user": "yes",
+     "assistant": "Done! Order **TWBCDDC375** is placed with Spice Kitchen 16 (₹395). It should reach you in about 40 minutes, and I'll post live updates here.",
+     "awaiting": null,
+     "tools": [
+      "place_order"
+     ],
+     "error": false
+    }
+   ],
+   "notes": []
+  }
+ ]
+}
