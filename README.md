@@ -202,9 +202,28 @@ including an attempt to call `place_order`, which the guard refuses.
 3. In the service's Environment, set `LLM_API_KEY` (a free Groq key works) and optionally `DATABASE_URL` (Neon or
    Supabase Postgres, so users and orders survive restarts; without it SQLite resets on each restart and the
    catalogue and demo users reseed automatically). Set `PUBLIC_BASE_URL` to the Render URL.
-4. Check `https://<app>/healthz`, the web app at `/`, and the MCP endpoint with the Inspector command above.
+4. Check the deployment the way a reviewer would (fresh client, no cookies, no order placed):
+
+   ```bash
+   python scripts/check_deploy.py https://<app>.onrender.com
+   ```
+
+   It checks the web app, `/healthz`, the demo login, `POST /api/eval/token`, that `/mcp` refuses requests
+   without a token, the exact eight tool names, `get_menu` R001, `add_to_cart` D0001, and that `place_order`
+   refuses a made-up confirmation id. Then open the URL in an incognito window and log in with a demo account.
 
 Free Render services sleep when idle; the first request after a pause takes a few seconds.
+
+## Submission checklist
+
+| Item | Status |
+|---|---|
+| Repo is public, with commits across the 5 days | Public. Commits are added as work continues each day. |
+| No secrets in the repo or its history | No keys or tokens committed (`.env` is git-ignored); CI runs gitleaks over the full history on every push. |
+| Live link works in an incognito window | Deploy with `render.yaml`, then run `scripts/check_deploy.py <url>`. |
+| README: setup, .env.example, test logins, feature status, AI usage log | This file and [.env.example](.env.example). |
+| ARCHITECTURE.md: diagram, data model, trade-offs | [ARCHITECTURE.md](ARCHITECTURE.md). |
+| Required endpoints and tool names kept exactly | `POST /api/eval/token`, `/mcp`, and the 8 tool names; checked by `tests/test_mcp_http.py` and `scripts/check_deploy.py`. |
 
 ## Configuration
 

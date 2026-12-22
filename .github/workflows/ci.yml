@@ -11,3 +11,12 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
       - run: python -m eval.run_eval --mode rules --extra --out /tmp/ci_eval.json
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
