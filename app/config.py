@@ -33,7 +33,8 @@ _load_dotenv()
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = os.getenv("DATABASE_URL", f"sqlite:///{ROOT / 'twiggy.db'}")
+    # An empty value (e.g. a blank field in a hosting dashboard) means "use the SQLite default".
+    database_url: str = os.getenv("DATABASE_URL") or f"sqlite:///{ROOT / 'twiggy.db'}"
     data_dir: Path = Path(os.getenv("DATA_DIR", str(ROOT / "data")))
     public_base_url: str = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000")
 
@@ -56,9 +57,9 @@ class Settings:
 
     # Agent / LLM (any OpenAI-compatible endpoint: Groq, OpenRouter, Gemini, OpenAI)
     agent_mode: str = os.getenv("GENIE_AGENT", "auto")  # auto | llm | rules
-    llm_base_url: str = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+    llm_base_url: str = os.getenv("LLM_BASE_URL") or "https://api.groq.com/openai/v1"
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
-    llm_model: str = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+    llm_model: str = os.getenv("LLM_MODEL") or "llama-3.3-70b-versatile"
     llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.1"))
     llm_max_steps: int = int(os.getenv("LLM_MAX_STEPS", "8"))
     # USD per 1M tokens, used only for cost reporting in evals and traces
