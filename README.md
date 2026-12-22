@@ -10,7 +10,7 @@ Twiggy is a food delivery app in 6 cities. This repo has three pieces that share
 * **Genie**: Twiggy's own web agent on the same MCP tools: streaming chat, a visible tool-call trace, a live cart
   panel, a preview card that waits for "yes", and live order tracking.
 
-**Live demo:** _add your deployment URL here_ · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
+**Live demo:** https://twiggy-genie-45tq.onrender.com (MCP endpoint: `https://twiggy-genie-45tq.onrender.com/mcp`; free instance, the first request after idle can take about a minute) · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Quick start
 
@@ -220,7 +220,7 @@ Free Render services sleep when idle; the first request after a pause takes a fe
 |---|---|
 | Repo is public, with commits across the 5 days | Public. Commits are added as work continues each day. |
 | No secrets in the repo or its history | No keys or tokens committed (`.env` is git-ignored); CI runs gitleaks over the full history on every push. |
-| Live link works in an incognito window | Deploy with `render.yaml`, then run `scripts/check_deploy.py <url>`. |
+| Live link works in an incognito window | Live at https://twiggy-genie-45tq.onrender.com (Render, `render.yaml`); verify with `python scripts/check_deploy.py https://twiggy-genie-45tq.onrender.com`. |
 | README: setup, .env.example, test logins, feature status, AI usage log | This file and [.env.example](.env.example). |
 | ARCHITECTURE.md: diagram, data model, trade-offs | [ARCHITECTURE.md](ARCHITECTURE.md). |
 | Required endpoints and tool names kept exactly | `POST /api/eval/token`, `/mcp`, and the 8 tool names; checked by `tests/test_mcp_http.py` and `scripts/check_deploy.py`. |
