@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint > pick this repo. Free plan works; add LLM_API_KEY in the dashboard.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: GENIE_AGENT
+        value: auto
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile
+      - key: LLM_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false   # optional: a Neon/Supabase Postgres URL; leave empty to use SQLite (reset on restart)
+      - key: SIM_SECONDS_PER_MINUTE
+        value: "4"
+      - key: EVAL_TOKEN_ENABLED
+        value: "true"
