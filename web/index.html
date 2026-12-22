@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧞</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🧞</span> Twiggy <b>Genie</b></div>
+    <div class="top-right">
+      <span id="agentBadge" class="badge" title="Planner in use"></span>
+      <span id="whoami" class="muted"></span>
+      <button id="logoutBtn" class="ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <!-- Auth -->
+  <section id="authView" class="auth hidden">
+    <div class="card auth-card">
+      <h1>Order food by just asking</h1>
+      <p class="muted">Genie uses the same Twiggy MCP tools as Claude, ChatGPT or Gemini. Your diet and allergens are
+        enforced on every dish.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+      <form id="loginForm" class="form">
+        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password" /></label>
+        <button class="primary" type="submit">Log in</button>
+      </form>
+      <form id="signupForm" class="form hidden">
+        <div class="row2">
+          <label>Name <input name="name" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+        </div>
+        <label>Password (8+ characters) <input name="password" type="password" minlength="8" required /></label>
+        <div class="row2">
+          <label>City
+            <select name="city">
+              <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+              <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+            </select>
+          </label>
+          <label>Diet
+            <select name="diet">
+              <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+            </select>
+          </label>
+        </div>
+        <label>Address <input name="address_line" placeholder="Flat, street, area" /></label>
+        <fieldset class="allergens">
+          <legend>Allergens</legend>
+          <label><input type="checkbox" value="peanut" />Peanut</label>
+          <label><input type="checkbox" value="tree_nut" />Tree nut</label>
+          <label><input type="checkbox" value="dairy" />Dairy</label>
+          <label><input type="checkbox" value="gluten" />Gluten</label>
+          <label><input type="checkbox" value="soy" />Soy</label>
+          <label><input type="checkbox" value="egg" />Egg</label>
+          <label><input type="checkbox" value="shellfish" />Shellfish</label>
+        </fieldset>
+        <label>Default budget (₹) <input name="default_budget" type="number" min="50" value="500" /></label>
+        <button class="primary" type="submit">Create account</button>
+      </form>
+      <p id="authError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <main id="appView" class="app hidden">
+    <section class="chat">
+      <div id="messages" class="messages"></div>
+      <div id="chips" class="chips"></div>
+      <form id="chatForm" class="composer">
+        <button type="button" id="micBtn" class="icon" title="Speak (voice ordering)">🎤</button>
+        <input id="chatInput" autocomplete="off" placeholder="e.g. something spicy under ₹300 in 30 minutes, no peanuts" />
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <div class="composer-foot muted">
+        <label><input type="checkbox" id="speakToggle" /> Read replies aloud</label>
+        <label><input type="checkbox" id="traceToggle" checked /> Show tool calls</label>
+        <button id="newChatBtn" class="link" type="button">New chat</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="card-head"><h3>Cart</h3><span id="cartRestaurant" class="muted"></span></div>
+        <div id="cartItems" class="cart-items"><p class="muted">Your cart is empty.</p></div>
+        <div id="cartTotals" class="cart-totals"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Orders</h3></div>
+        <div id="orders" class="orders"><p class="muted">No orders yet.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Profile</h3><button id="editProfileBtn" class="link" type="button">Edit</button></div>
+        <div id="profileView" class="profile"></div>
+        <form id="profileForm" class="form hidden">
+          <label>Address <input name="address_line" /></label>
+          <div class="row2">
+            <label>City
+              <select name="city">
+                <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+                <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+              </select>
+            </label>
+            <label>Diet
+              <select name="diet">
+                <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="allergens">
+            <legend>Allergens</legend>
+            <label><input type="checkbox" value="peanut" />Peanut</label>
+            <label><input type="checkbox" value="tree_nut" />Tree nut</label>
+            <label><input type="checkbox" value="dairy" />Dairy</label>
+            <label><input type="checkbox" value="gluten" />Gluten</label>
+            <label><input type="checkbox" value="soy" />Soy</label>
+            <label><input type="checkbox" value="egg" />Egg</label>
+            <label><input type="checkbox" value="shellfish" />Shellfish</label>
+          </fieldset>
+          <label>Default budget (₹) <input name="default_budget" type="number" min="50" /></label>
+          <button class="primary" type="submit">Save</button>
+        </form>
+      </div>
+      <div class="card mcp-card">
+        <h3>Use Twiggy from any MCP client</h3>
+        <p class="muted">Endpoint <code id="mcpUrl"></code> with your token as a Bearer header.</p>
+        <button id="copyTokenBtn" class="ghost" type="button">Copy my token</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
